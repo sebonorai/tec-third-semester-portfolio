@@ -1,11 +1,12 @@
 # Internet of Things (TC1004B — Group 503, Team 3)
 
-Team project. Two pieces: a NodeMCU node that talks MQTT, and a REST API that stores sensor readings.
+Team project. Three pieces: a NodeMCU node that talks MQTT, a REST API that stores sensor readings, and the final project, CryoSense.
 
 | Folder | What it is |
 | --- | --- |
 | [`mqtt_node/`](mqtt_node) | Arduino sketch for an ESP8266 NodeMCU in a small collaborative network of up to 5 nodes. |
 | [`rest-api/`](rest-api) | Node.js (Express 5) + MySQL API with API-key authentication. |
+| [`cryosense/`](cryosense) | Final project: a five-node cold-chain monitor. This folder has node 5, the MQTT-to-MySQL subscriber and the live dashboard. |
 
 ---
 

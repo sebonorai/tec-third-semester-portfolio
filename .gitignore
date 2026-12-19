@@ -20,6 +20,12 @@ node_modules/
 .env
 secrets.h
 
+# Editor backups
+*.bak
+*.bak2
+*.bak3
+*.bak4
+
 # OS junk
 .DS_Store
 __MACOSX/

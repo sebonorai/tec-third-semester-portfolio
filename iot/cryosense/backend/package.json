@@ -1,0 +1,18 @@
+{
+  "name": "cryosense-subscriber",
+  "version": "1.0.0",
+  "description": "Suscriptor MQTT que guarda los mensajes de CryoSense en MySQL",
+  "main": "subscriber.js",
+  "scripts": {
+    "start": "node subscriber.js",
+    "test": "node prueba.js && node prueba_dashboard.js",
+    "dashboard": "node dashboard.js",
+    "simulador": "node simulador.js",
+    "todo": "node iniciar.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mqtt": "^5.10.0",
+    "mysql2": "^3.11.0"
+  }
+}
