@@ -10,6 +10,7 @@ C++ implementations from the course. Everything builds with `g++ -std=c++17`. So
 | [`linked-list/`](linked-list) | Header-only `Node<T>` and `LinkedList<T>` with the usual operations plus `reverse`, `shift`, `operator==`, copy constructor, `operator=` and `operator+=`. |
 | [`act-2.3-log-ip-range/`](act-2.3-log-ip-range) | Reads a server log into a singly linked list, merge-sorts it by IP directly on the nodes, and prints every record in an IP range. *(Pair project.)* |
 | [`binary-search-tree/`](binary-search-tree) | A binary search tree of ints: insert, search, remove, the four traversals, height, ancestors, node level, maximum width, nearest common ancestor, deep copy and structural equality. |
+| [`act-4.1-graphs/`](act-4.1-graphs) | An undirected graph stored as an adjacency matrix and an adjacency list, with BFS (on the list) and DFS (on the matrix) from every vertex. |
 | [`array-list-and-search/`](array-list-and-search) | A fixed-capacity array list, and a program that compares sequential vs binary search by number of comparisons. |
 
 ---
@@ -132,6 +133,48 @@ g++ -std=c++17 -o demo_bst_operations demo_bst_operations.cpp && ./demo_bst_oper
 Notes:
 - `whatLevelAmI` numbers levels from 0 (the root), while `height()` counts levels (0 for an empty tree, 1 for a single node).
 - There is no `operator=` for `BST` (the activity only asks for the copy constructor). Copy with `BST b(a);`; writing `b = a;` would share nodes and free them twice.
+
+## act-4.1-graphs
+
+Reads an undirected graph: `n` vertices, `m` edges, then `m` lines `a b` (vertices numbered from 0). It stores the graph twice, as an adjacency matrix and as an adjacency list, prints both, and then prints the BFS traversal (on the list, with a `std::queue`) and the DFS traversal (on the matrix) starting from every vertex. DFS visits neighbors in ascending order because it scans a matrix row; BFS visits them in the order the edges were read.
+
+| Step | Complexity |
+| --- | --- |
+| Load the graph (`loadGraph`) | O(n² + m) |
+| BFS from one vertex (list) | O(n + m) |
+| DFS from one vertex (matrix) | O(n²) |
+| Whole program (n BFS + n DFS) | O(n³) |
+
+It reproduces the output of the four test cases that came with the activity. A small example:
+
+```bash
+g++ -std=c++17 -o appGrafo1 appGrafo1.cpp
+printf '4 4\n0 1\n0 2\n1 2\n2 3\n' | ./appGrafo1
+```
+
+```
+Matriz de adyacencias
+0: F T T F
+1: T F T F
+2: T T F T
+3: F F T F
+
+Lista de adyacencias
+0 -> 1 -> 2
+1 -> 0 -> 2
+2 -> 0 -> 1 -> 3
+3 -> 2
+
+BFS: 0 1 2 3
+BFS: 1 0 2 3
+BFS: 2 0 1 3
+BFS: 3 2 0 1
+
+DFS: 0 1 2 3
+DFS: 1 0 2 3
+DFS: 2 0 1 3
+DFS: 3 2 0 1
+```
 
 ## array-list-and-search
 
